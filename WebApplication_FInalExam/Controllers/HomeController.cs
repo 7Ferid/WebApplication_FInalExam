@@ -1,14 +1,26 @@
 using System.Diagnostics;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebApplication_FInalExam.Context;
+using WebApplication_FInalExam.ViewModels.TeamViewModels;
 
 
 namespace WebApplication_FInalExam.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController(AppDbContext _context) : Controller
     {
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var team = await _context.Teams.Select(x => new TeamGetVM()
+            {
+                Id = x.Id,
+                ImagePath = x.ImagePath,
+                Name = x.Name,
+                Description = x.Description,
+                ProfessionName = x.Profession.Name
+            }).ToListAsync();
+            return View(team);
         }
     }
 }

@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WebApplication_FInalExam.Context;
+using WebApplication_FInalExam.Models;
 
 namespace WebApplication_FInalExam
 {
@@ -15,6 +17,10 @@ namespace WebApplication_FInalExam
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
             });
+            builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
+            {
+
+            }).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
 
             var app = builder.Build();
 
@@ -25,6 +31,7 @@ namespace WebApplication_FInalExam
 
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
            
                 app.MapControllerRoute(

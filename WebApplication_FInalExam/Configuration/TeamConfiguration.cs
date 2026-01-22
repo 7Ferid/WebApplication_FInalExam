@@ -12,7 +12,7 @@ namespace WebApplication_FInalExam.Configuration
             builder.Property(x => x.Description).IsRequired().HasMaxLength(1024);
             builder.Property(x => x.ImagePath).IsRequired().HasMaxLength(1024);
 
-            builder.HasOne(x => x.Profession).WithMany(x => x.Teams).HasForeignKey(x => x.ProfessinId).HasPrincipalKey(x => x.Id).OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(x => x.Profession).WithMany(x => x.Teams).HasForeignKey(x => x.ProfessionId).HasPrincipalKey(x => x.Id).OnDelete(DeleteBehavior.Cascade);
         }
     }
 }
