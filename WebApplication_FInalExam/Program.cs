@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using WebApplication_FInalExam.Context;
+
 namespace WebApplication_FInalExam
 {
     public class Program
@@ -8,6 +11,10 @@ namespace WebApplication_FInalExam
 
    
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<AppDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
+            });
 
             var app = builder.Build();
 

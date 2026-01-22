@@ -1,0 +1,12 @@
+﻿namespace WebApplication_FInalExam.Models
+{
+    public class Team
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public string ImagePath { get; set; } = string.Empty;
+        public int ProfessinId { get; set; }
+        public Profession Profession { get; set; } = null!;
+    }
+}
